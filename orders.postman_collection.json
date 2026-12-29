@@ -1,0 +1,46 @@
+{
+  "info": {
+    "name": "Order lookup",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET order 101",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8765/orders/101"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON body\", () => pm.expect(pm.response.json()).to.eql({\"id\": 101, \"due_cents\": 1500, \"currency\": \"USD\"}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET order 999",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8765/orders/999"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status\", () => pm.response.to.have.status(404));",
+              "pm.test(\"JSON body\", () => pm.expect(pm.response.json()).to.eql({\"error\": \"order_not_found\"}));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

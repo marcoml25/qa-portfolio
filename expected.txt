@@ -1,0 +1,4 @@
+id|due_cents|net_cents|captures|delta_cents
+102|1500|3000|2|1500
+103|1500|0|0|-1500
+105|1500|1200|1|-300
